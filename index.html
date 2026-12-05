@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusPass — December & Christmas Edition</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+  <!-- QR Code Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- HTML5 QR Code Scanner -->
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <!-- Chart.js for Event Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti for Festive Interactivity -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #fff1f2 0%, #fefce8 50%, #ecfdf5 100%);
+      overflow-x: hidden;
+    }
+    .festive-font {
+      font-family: 'Mountains of Christmas', cursive;
+    }
+    .festive-hero {
+      background: linear-gradient(120deg, #991b1b 0%, #b91c1c 45%, #065f46 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .festive-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+      pointer-events: none;
+    }
+    .card-hover {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(185, 28, 28, 0.12), 0 8px 10px -6px rgba(6, 95, 70, 0.1);
+    }
+    @keyframes pulse-border {
+      0%, 100% { border-color: #dc2626; }
+      50% { border-color: #10b981; }
+    }
+    .scanner-box { animation: pulse-border 2s infinite; }
+
+    /* Subtle Snowfall Canvas */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* Decorative String Lights */
+    .light-strand {
+      display: flex;
+      justify-content: space-around;
+      padding: 4px 0;
+      background: #14532d;
+      overflow: hidden;
+    }
+    .bulb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      animation: twinkle 1.6s infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 8px #ef4444; animation-delay: 0.1s; }
+    .bulb:nth-child(4n+2) { background: #facc15; box-shadow: 0 0 8px #facc15; animation-delay: 0.5s; }
+    .bulb:nth-child(4n+3) { background: #34d399; box-shadow: 0 0 8px #34d399; animation-delay: 0.9s; }
+    .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; animation-delay: 1.3s; }
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.15); }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col relative">
+
+  <!-- AMBIENT SNOWFALL LAYER -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- FESTIVE STRING LIGHTS HEADER ACCENT -->
+  <div class="light-strand" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <!-- TOP NAVIGATION -->
+  <nav class="bg-white/95 backdrop-blur-md border-b border-rose-200/80 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 cursor-pointer group" onclick="navigate('explore')">
+        <div class="bg-gradient-to-br from-red-600 to-emerald-700 text-white p-2 rounded-xl shadow-md group-hover:scale-105 transition">
+          <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-slate-900">Campus<span class="text-red-600">Pass</span></span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] font-bold uppercase tracking-wider bg-gradient-to-r from-red-100 to-amber-100 text-red-800 border border-red-200 px-2.5 py-0.5 rounded-full">
+            🎄 Dec '26 Fest
+          </span>
+        </div>
+      </div>
+
+      <!-- Navigation Links (Dynamic based on Auth) -->
+      <div id="nav-links" class="flex items-center gap-2 sm:gap-4"></div>
+    </div>
+  </nav>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div id="toast-content" class="flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-sm font-medium bg-white"></div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="app" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10"></main>
+
+  <!-- PARTICIPANT ENTRY QR TICKET MODAL -->
+  <div id="ticket-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border-2 border-amber-300">
+      <div class="bg-gradient-to-r from-red-700 via-red-600 to-emerald-700 p-5 text-white flex justify-between items-start">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest font-bold text-amber-200">🎟️ Official Entry Pass</span>
+          <h3 id="modal-event-title" class="text-lg font-bold mt-0.5 leading-snug">Event Name</h3>
+        </div>
+        <button onclick="closeTicketModal()" class="text-white/80 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      
+      <div class="p-6 flex flex-col items-center text-center relative bg-gradient-to-b from-white to-rose-50/40">
+        <div id="qrcode-container" class="p-3.5 bg-white border-2 border-red-200 rounded-2xl shadow-md mb-4"></div>
+        
+        <p id="modal-ticket-code" class="font-mono text-xs font-bold tracking-wider text-red-700 bg-red-50 border border-red-200 px-3.5 py-1 rounded-full mb-4"></p>
+        
+        <div class="w-full border-t border-dashed border-rose-200 pt-4 text-left space-y-2 text-xs">
+          <div class="flex justify-between">
+            <span class="text-slate-400">Attendee</span>
+            <span id="modal-user-name" class="font-semibold text-slate-800"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Date & Time</span>
+            <span id="modal-event-date" class="font-semibold text-slate-800"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Venue</span>
+            <span id="modal-event-venue" class="font-semibold text-slate-800"></span>
+          </div>
+          <div class="flex justify-between items-center pt-1">
+            <span class="text-slate-400">Status</span>
+            <span id="modal-ticket-status" class="font-bold px-2.5 py-0.5 rounded-full text-[11px]"></span>
+          </div>
+        </div>
+
+        <button onclick="copyTicketCode()" class="mt-5 w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-sm">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Ticket ID for Check-In
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENT REGISTRATION QR POSTER MODAL (Scan to Register!) -->
+  <div id="event-reg-qr-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border-2 border-emerald-400">
+      <div class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-red-700 p-5 text-white flex justify-between items-start">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest font-bold text-amber-300">📱 Scan to Register</span>
+          <h3 id="reg-qr-event-title" class="text-lg font-bold mt-0.5 leading-snug">Event Name</h3>
+        </div>
+        <button onclick="closeEventRegQrModal()" class="text-white/80 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      
+      <div class="p-6 flex flex-col items-center text-center bg-gradient-to-b from-white to-emerald-50/40">
+        <p class="text-xs text-slate-600 mb-3">
+          Point your phone camera at this QR code to open the instant registration link for this event!
+        </p>
+
+        <div id="event-reg-qrcode-container" class="p-3.5 bg-white border-2 border-emerald-200 rounded-2xl shadow-md mb-3"></div>
+        
+        <p id="reg-qr-event-meta" class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl mb-4 w-full"></p>
+
+        <div class="flex gap-2 w-full">
+          <button onclick="copyEventRegLink()" class="flex-1 py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="link" class="w-3.5 h-3.5"></i> Copy Link
+          </button>
+          <button onclick="triggerDirectRegisterFromModal()" class="flex-1 py-2.5 px-3 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-1.5 transition shadow-sm">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Register Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white/90 border-t border-rose-200/70 py-6 mt-12 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>🎄 <strong>CampusPass</strong> • December Celebration & Event Operations Platform</span>
+      <button onclick="resetDemoData()" class="text-slate-400 hover:text-red-600 underline">Reset Default Events</button>
+    </div>
+  </footer>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    // ==========================================
+    // 0. AMBIENT SNOWFALL EFFECT
+    // ==========================================
+    (function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const flakes = Array.from({ length: 42 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 3 + 1.2,
+        d: Math.random() * 1 + 0.4,
+        color: Math.random() > 0.25 ? 'rgba(255, 255, 255, 0.75)' : 'rgba(252, 211, 77, 0.55)'
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        flakes.forEach(f => {
+          ctx.beginPath();
+          ctx.fillStyle = f.color;
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          f.y += f.d;
+          f.x += Math.sin(f.y * 0.01) * 0.4;
+          if (f.y > height) {
+            f.y = -5;
+            f.x = Math.random() * width;
+          }
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    function fireFestiveConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 75,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#dc2626', '#16a34a', '#facc15', '#ffffff']
+        });
+      }
+    }
+
+    // ==========================================
+    // 1. STATE & SEEDED DATABASE (LocalStorage)
+    // ==========================================
+    const STORAGE_KEYS = {
+      USERS: 'cp_users_xmas_v1',
+      EVENTS: 'cp_events_xmas_v1',
+      REGISTRATIONS: 'cp_registrations_xmas_v1',
+      CURRENT_USER: 'cp_current_user_xmas_v1'
+    };
+
+    let currentView = 'explore';
+    let selectedEventIdForManage = null;
+    let html5QrCode = null;
+    let analyticsChartInstance = null;
+    let currentModalCode = '';
+    let activeRegQrEventId = null;
+    let activeRegQrUrl = '';
+
+    function seedDatabase() {
+      if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
+        const users = [
+          { id: 'u_org_1', name: 'Prof. Arjun Menon (Cultural Committee)', email: 'organizer@college.edu', password: 'password123', role: 'organizer' },
+          { id: 'u_stu_1', name: 'Alphin Tom', email: 'student@college.edu', password: 'password123', role: 'participant' },
+          { id: 'u_stu_2', name: 'Sneha Nair', email: 'sneha@college.edu', password: 'password123', role: 'participant' },
+          { id: 'u_stu_3', name: 'Rohan Verma', email: 'rohan@college.edu', password: 'password123', role: 'participant' },
+          { id: 'u_stu_4', name: 'Meera Krishnan', email: 'meera@college.edu', password: 'password123', role: 'participant' }
+        ];
+        localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+      }
+
+      if (!localStorage.getItem(STORAGE_KEYS.EVENTS)) {
+        const events = [
+          {
+            id: 'evt_xmas',
+            organizerId: 'u_org_1',
+            title: '🎄 Campus Christmas Celebration & Carol Night 2026',
+            category: 'Christmas Special',
+            date: '2026-12-22',
+            time: '05:30 PM',
+            venue: 'Main Auditorium & Festive Courtyard',
+            capacity: 250,
+            fee: 'Free Entry',
+            description: 'Celebrate the holiday season at our annual Campus Christmas Celebration! Enjoy soulful carols, live dance performances, Secret Santa, festive games, and seasonal treats with friends. Dress in your festive best and register now to grab your instant QR entry pass!'
+          },
+          {
+            id: 'evt_101',
+            organizerId: 'u_org_1',
+            title: '❄️ Winter CodeSprint & AI Product Hackathon',
+            category: 'Tech & Coding',
+            date: '2026-12-14',
+            time: '09:30 AM',
+            venue: 'Innovation Hub, Block A',
+            capacity: 120,
+            fee: 'Free',
+            description: 'A festive December build sprint where student developers and analysts prototype campus and enterprise solutions with live mentorship.'
+          },
+          {
+            id: 'evt_103',
+            organizerId: 'u_org_1',
+            title: '✨ Year-End Business Analytics & Storytelling Gala',
+            category: 'Workshop',
+            date: '2026-12-18',
+            time: '02:00 PM',
+            venue: 'Seminar Hall 2, Management Block',
+            capacity: 80,
+            fee: 'Free',
+            description: 'Hands-on December workshop covering executive KPI dashboard design, cohort retention modeling, and automated reporting workflows.'
+          }
+        ];
+        localStorage.setItem(STORAGE_KEYS.EVENTS, JSON.stringify(events));
+      }
+
+      if (!localStorage.getItem(STORAGE_KEYS.REGISTRATIONS)) {
+        const registrations = [
+          { id: 'reg_1', eventId: 'evt_xmas', userId: 'u_stu_2', userName: 'Sneha Nair', userEmail: 'sneha@college.edu', ticketCode: 'CP-XMAS-SNEHA42', status: 'checked_in', registeredAt: '2026-12-03 11:30 AM', checkedInAt: '05:15 PM' },
+          { id: 'reg_2', eventId: 'evt_xmas', userId: 'u_stu_3', userName: 'Rohan Verma', userEmail: 'rohan@college.edu', ticketCode: 'CP-XMAS-ROHAN19', status: 'registered', registeredAt: '2026-12-04 02:10 PM', checkedInAt: null },
+          { id: 'reg_3', eventId: 'evt_101', userId: 'u_stu_4', userName: 'Meera Krishnan', userEmail: 'meera@college.edu', ticketCode: 'CP-101-MEERA77', status: 'checked_in', registeredAt: '2026-12-03 04:45 PM', checkedInAt: '09:20 AM' }
+        ];
+        localStorage.setItem(STORAGE_KEYS.REGISTRATIONS, JSON.stringify(registrations));
+      }
+    }
+
+    // Data Helpers
+    const getUsers = () => JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+    const getEvents = () => JSON.parse(localStorage.getItem(STORAGE_KEYS.EVENTS) || '[]');
+    const getRegistrations = () => JSON.parse(localStorage.getItem(STORAGE_KEYS.REGISTRATIONS) || '[]');
+    const getCurrentUser = () => JSON.parse(localStorage.getItem(STORAGE_KEYS.CURRENT_USER) || 'null');
+
+    const saveUsers = (data) => localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(data));
+    const saveEvents = (data) => localStorage.setItem(STORAGE_KEYS.EVENTS, JSON.stringify(data));
+    const saveRegistrations = (data) => localStorage.setItem(STORAGE_KEYS.REGISTRATIONS, JSON.stringify(data));
+    const setCurrentUser = (user) => localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(user));
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEYS.USERS);
+      localStorage.removeItem(STORAGE_KEYS.EVENTS);
+      localStorage.removeItem(STORAGE_KEYS.REGISTRATIONS);
+      localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+      seedDatabase();
+      showToast('Database refreshed with December events!', 'info');
+      navigate('explore');
+    }
+
+    // ==========================================
+    // 2. NAVIGATION & NOTIFICATIONS
+    // ==========================================
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const content = document.getElementById('toast-content');
+      const styles = {
+        success: 'border-emerald-300 bg-emerald-50 text-emerald-900',
+        error: 'border-rose-300 bg-rose-50 text-rose-900',
+        warning: 'border-amber-300 bg-amber-50 text-amber-900',
+        info: 'border-red-200 bg-red-50 text-red-900'
+      };
+      const icons = {
+        success: 'check-circle-2',
+        error: 'alert-circle',
+        warning: 'alert-triangle',
+        info: 'sparkles'
+      };
+      content.className = `flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium ${styles[type] || styles.info}`;
+      content.innerHTML = `<i data-lucide="${icons[type]}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+      toast.classList.remove('hidden');
+      lucide.createIcons();
+      setTimeout(() => toast.classList.add('hidden'), 3800);
+    }
+
+    async function stopScannerIfActive() {
+      if (html5QrCode) {
+        try {
+          if (html5QrCode.isScanning) {
+            await html5QrCode.stop();
+          }
+          html5QrCode.clear();
+        } catch (e) { /* ignore cleanup errors */ }
+        html5QrCode = null;
+      }
+    }
+
+    async function navigate(view, param = null) {
+      await stopScannerIfActive();
+      currentView = view;
+      if (param) selectedEventIdForManage = param;
+      renderNavbar();
+      renderView();
+      lucide.createIcons();
+    }
+
+    function renderNavbar() {
+      const user = getCurrentUser();
+      const nav = document.getElementById('nav-links');
+      if (!user) {
+        nav.innerHTML = `
+          <button onclick="navigate('explore')" class="text-sm font-semibold ${currentView === 'explore' ? 'text-red-600' : 'text-slate-600 hover:text-red-600'}">Explore Events</button>
+          <button onclick="navigate('auth')" class="bg-gradient-to-r from-red-600 to-emerald-700 hover:from-red-700 hover:to-emerald-800 text-white text-sm font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+            Sign In / Register
+          </button>
+        `;
+        return;
+      }
+
+      if (user.role === 'organizer') {
+        nav.innerHTML = `
+          <button onclick="navigate('explore')" class="text-sm font-semibold ${currentView === 'explore' ? 'text-red-600' : 'text-slate-600 hover:text-red-600'}">Event Feed</button>
+          <button onclick="navigate('organizer-dashboard')" class="text-sm font-semibold ${currentView === 'organizer-dashboard' || currentView === 'manage-event' ? 'text-red-600' : 'text-slate-600 hover:text-red-600'}">Organizer Hub</button>
+          <button onclick="navigate('create-event')" class="hidden sm:inline-flex items-center gap-1.5 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition shadow-sm">
+            <i data-lucide="plus" class="w-4 h-4"></i> Create Event
+          </button>
+          <div class="h-5 w-px bg-rose-200 mx-1"></div>
+          <div class="flex items-center gap-2">
+            <span class="hidden md:inline text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">🎅 ${user.name.split(' ')[0]}</span>
+            <button onclick="logout()" class="text-slate-500 hover:text-red-600 p-1.5 rounded-lg" title="Logout">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      } else {
+        nav.innerHTML = `
+          <button onclick="navigate('explore')" class="text-sm font-semibold ${currentView === 'explore' ? 'text-red-600' : 'text-slate-600 hover:text-red-600'}">Browse Events</button>
+          <button onclick="navigate('my-tickets')" class="text-sm font-semibold ${currentView === 'my-tickets' ? 'text-red-600' : 'text-slate-600 hover:text-red-600'} flex items-center gap-1.5">
+            <i data-lucide="ticket" class="w-4 h-4 text-emerald-600"></i> My QR Passes
+          </button>
+          <div class="h-5 w-px bg-rose-200 mx-1"></div>
+          <div class="flex items-center gap-2">
+            <span class="hidden md:inline text-xs font-semibold text-red-800 bg-red-50 border border-red-200 px-2.5 py-1 rounded-lg">🎄 ${user.name.split(' ')[0]}</span>
+            <button onclick="logout()" class="text-slate-500 hover:text-red-600 p-1.5 rounded-lg" title="Logout">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // ==========================================
+    // 3. AUTHENTICATION LOGIC
+    // ==========================================
+    function logout() {
+      localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+      showToast('Signed out successfully', 'info');
+      navigate('explore');
+    }
+
+    function handleAuthSubmit(e, mode) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const password = document.getElementById('auth-password').value;
+      const users = getUsers();
+
+      let authenticatedUser = null;
+
+      if (mode === 'login') {
+        const user = users.find(u => u.email.toLowerCase() === email && u.password === password);
+        if (!user) return showToast('Invalid email or password', 'error');
+        authenticatedUser = user;
+        setCurrentUser(user);
+        showToast(`Merry December, ${user.name}!`);
+      } else {
+        const name = document.getElementById('auth-name').value.trim();
+        const role = document.getElementById('auth-role').value;
+        if (users.some(u => u.email.toLowerCase() === email)) {
+          return showToast('Email already registered', 'error');
+        }
+        const newUser = { id: 'u_' + Date.now(), name, email, password, role };
+        users.push(newUser);
+        saveUsers(users);
+        authenticatedUser = newUser;
+        setCurrentUser(newUser);
+        showToast('Account created! Welcome to CampusPass 🎄');
+      }
+
+      // Check if user came here by scanning an Event Registration QR link
+      const pendingRegEventId = sessionStorage.getItem('pending_reg_event');
+      if (pendingRegEventId && authenticatedUser.role === 'participant') {
+        sessionStorage.removeItem('pending_reg_event');
+        navigate('explore').then(() => registerForEvent(pendingRegEventId));
+        return;
+      }
+
+      navigate(authenticatedUser.role === 'organizer' ? 'organizer-dashboard' : 'explore');
+    }
+
+    // ==========================================
+    // 4. EVENT & TICKET ACTIONS + EVENT REG QR
+    // ==========================================
+    function handleCreateEvent(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user || user.role !== 'organizer') return;
+
+      const events = getEvents();
+      const newEvent = {
+        id: 'evt_' + Math.floor(100 + Math.random() * 900),
+        organizerId: user.id,
+        title: document.getElementById('evt-title').value.trim(),
+        category: document.getElementById('evt-category').value,
+        date: document.getElementById('evt-date').value,
+        time: document.getElementById('evt-time').value,
+        venue: document.getElementById('evt-venue').value.trim(),
+        capacity: parseInt(document.getElementById('evt-capacity').value, 10),
+        fee: document.getElementById('evt-fee').value.trim() || 'Free',
+        description: document.getElementById('evt-desc').value.trim()
+      };
+
+      events.unshift(newEvent);
+      saveEvents(events);
+      fireFestiveConfetti();
+      showToast('Event published with its own registration QR code! 🎉');
+      navigate('organizer-dashboard');
+    }
+
+    function getEventRegistrationUrl(eventId) {
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      return `${baseUrl}?register=${encodeURIComponent(eventId)}`;
+    }
+
+    function openEventRegQrModal(eventId) {
+      const event = getEvents().find(e => e.id === eventId);
+      if (!event) return;
+
+      activeRegQrEventId = eventId;
+      activeRegQrUrl = getEventRegistrationUrl(eventId);
+
+      document.getElementById('reg-qr-event-title').textContent = event.title;
+      document.getElementById('reg-qr-event-meta').textContent = `📅 ${event.date} • ${event.time} | 📍 ${event.venue}`;
+
+      const qrBox = document.getElementById('event-reg-qrcode-container');
+      qrBox.innerHTML = '';
+      new QRCode(qrBox, {
+        text: activeRegQrUrl,
+        width: 190,
+        height: 190,
+        colorDark: '#064e3b',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      const modal = document.getElementById('event-reg-qr-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeEventRegQrModal() {
+      const modal = document.getElementById('event-reg-qr-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyEventRegLink() {
+      navigator.clipboard.writeText(activeRegQrUrl);
+      showToast('Event registration link copied to clipboard!');
+    }
+
+    function triggerDirectRegisterFromModal() {
+      const targetId = activeRegQrEventId;
+      closeEventRegQrModal();
+      if (targetId) registerForEvent(targetId);
+    }
+
+    function registerForEvent(eventId) {
+      const user = getCurrentUser();
+      if (!user) {
+        sessionStorage.setItem('pending_reg_event', eventId);
+        showToast('Sign in or create a Student account to complete your registration!', 'info');
+        navigate('auth');
+        return;
+      }
+      if (user.role === 'organizer') {
+        showToast('Organizers cannot register as participants. Sign in with a Student account.', 'warning');
+        return;
+      }
+
+      const events = getEvents();
+      const regs = getRegistrations();
+      const event = events.find(e => e.id === eventId);
+      if (!event) return;
+
+      const eventRegs = regs.filter(r => r.eventId === eventId);
+
+      if (eventRegs.some(r => r.userId === user.id)) {
+        const existing = eventRegs.find(r => r.userId === user.id);
+        showToast('You are already registered! Opening your pass...', 'info');
+        openTicketModal(existing.id);
+        return;
+      }
+      if (eventRegs.length >= event.capacity) {
+        showToast('Sorry, this event has reached maximum capacity.', 'error');
+        return;
+      }
+
+      const cleanName = user.name.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 6);
+      const randomNum = Math.floor(10 + Math.random() * 89);
+      const ticketCode = `CP-${eventId.replace('evt_', '').toUpperCase()}-${cleanName}${randomNum}`;
+
+      const newReg = {
+        id: 'reg_' + Date.now(),
+        eventId,
+        userId: user.id,
+        userName: user.name,
+        userEmail: user.email,
+        ticketCode,
+        status: 'registered',
+        registeredAt: new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }),
+        checkedInAt: null
+      };
+
+      regs.push(newReg);
+      saveRegistrations(regs);
+      fireFestiveConfetti();
+      showToast('🎉 Registration confirmed! Your QR Entry Pass is ready.');
+      renderView();
+      lucide.createIcons();
+      openTicketModal(newReg.id);
+    }
+
+    function openTicketModal(regId) {
+      const reg = getRegistrations().find(r => r.id === regId);
+      const event = getEvents().find(e => e.id === reg.eventId);
+      if (!reg || !event) return;
+
+      currentModalCode = reg.ticketCode;
+      document.getElementById('modal-event-title').textContent = event.title;
+      document.getElementById('modal-ticket-code').textContent = reg.ticketCode;
+      document.getElementById('modal-user-name').textContent = reg.userName;
+      document.getElementById('modal-event-date').textContent = `${event.date} • ${event.time}`;
+      document.getElementById('modal-event-venue').textContent = event.venue;
+
+      const statusEl = document.getElementById('modal-ticket-status');
+      if (reg.status === 'checked_in') {
+        statusEl.textContent = `Checked In (${reg.checkedInAt})`;
+        statusEl.className = 'font-bold px-2.5 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-800';
+      } else {
+        statusEl.textContent = 'Valid • Ready for Gate Scan';
+        statusEl.className = 'font-bold px-2.5 py-0.5 rounded-full text-[11px] bg-amber-100 text-amber-800';
+      }
+
+      const qrContainer = document.getElementById('qrcode-container');
+      qrContainer.innerHTML = '';
+      new QRCode(qrContainer, {
+        text: reg.ticketCode,
+        width: 180,
+        height: 180,
+        colorDark: '#991b1b',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      const modal = document.getElementById('ticket-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTicketModal() {
+      const modal = document.getElementById('ticket-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyTicketCode() {
+      navigator.clipboard.writeText(currentModalCode);
+      showToast(`Copied ${currentModalCode} to clipboard!`);
+    }
+
+    // ==========================================
+    // 5. QR VERIFICATION & ANALYTICS EXPORT
+    // ==========================================
+    function verifyTicketCode(rawCode, eventId) {
+      const code = rawCode.trim().toUpperCase();
+      const resultBox = document.getElementById('scan-result-box');
+      if (!code) return;
+
+      const regs = getRegistrations();
+      const regIndex = regs.findIndex(r => r.ticketCode.toUpperCase() === code);
+
+      if (regIndex === -1) {
+        resultBox.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 flex items-start gap-3">
+            <i data-lucide="x-octagon" class="w-6 h-6 text-rose-600 shrink-0 mt-0.5"></i>
+            <div>
+              <p class="font-bold text-sm">Invalid Ticket Code</p>
+              <p class="text-xs mt-0.5">No registration matches <span class="font-mono font-semibold">${code}</span>.</p>
+            </div>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      const reg = regs[regIndex];
+      if (reg.eventId !== eventId) {
+        const otherEvt = getEvents().find(e => e.id === reg.eventId);
+        resultBox.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 flex items-start gap-3">
+            <i data-lucide="alert-octagon" class="w-6 h-6 text-rose-600 shrink-0 mt-0.5"></i>
+            <div>
+              <p class="font-bold text-sm">Wrong Event Pass!</p>
+              <p class="text-xs mt-0.5">This ticket belongs to <strong>${otherEvt ? otherEvt.title : 'another event'}</strong>.</p>
+            </div>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      if (reg.status === 'checked_in') {
+        resultBox.innerHTML = `
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-3">
+            <i data-lucide="alert-triangle" class="w-6 h-6 text-amber-600 shrink-0 mt-0.5"></i>
+            <div>
+              <p class="font-bold text-sm">Duplicate Scan — Already Checked In</p>
+              <p class="text-xs mt-0.5"><strong>${reg.userName}</strong> (${reg.ticketCode}) entered at ${reg.checkedInAt}.</p>
+            </div>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      regs[regIndex].status = 'checked_in';
+      regs[regIndex].checkedInAt = nowTime;
+      saveRegistrations(regs);
+      fireFestiveConfetti();
+
+      resultBox.innerHTML = `
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 flex items-start gap-3">
+          <i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-600 shrink-0 mt-0.5"></i>
+          <div>
+            <p class="font-bold text-sm">Verified & Checked In! 🎉</p>
+            <p class="text-xs mt-0.5">Welcome <strong>${reg.userName}</strong> • Pass <span class="font-mono">${reg.ticketCode}</span> verified at ${nowTime}.</p>
+          </div>
+        </div>`;
+
+      refreshManageEventStats(eventId);
+      lucide.createIcons();
+    }
+
+    function startCameraScanner(eventId) {
+      const readerEl = document.getElementById('qr-reader');
+      const startBtn = document.getElementById('start-cam-btn');
+      const stopBtn = document.getElementById('stop-cam-btn');
+
+      readerEl.classList.remove('hidden');
+      startBtn.classList.add('hidden');
+      stopBtn.classList.remove('hidden');
+
+      html5QrCode = new Html5Qrcode("qr-reader");
+      html5QrCode.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: { width: 220, height: 220 } },
+        (decodedText) => {
+          verifyTicketCode(decodedText, eventId);
+        },
+        () => {}
+      ).catch(err => {
+        showToast('Camera access unavailable. Use manual ticket ID input below.', 'warning');
+        stopCameraScanner();
+      });
+    }
+
+    async function stopCameraScanner() {
+      await stopScannerIfActive();
+      const readerEl = document.getElementById('qr-reader');
+      const startBtn = document.getElementById('start-cam-btn');
+      const stopBtn = document.getElementById('stop-cam-btn');
+      if (readerEl) readerEl.classList.add('hidden');
+      if (startBtn) startBtn.classList.remove('hidden');
+      if (stopBtn) stopBtn.classList.add('hidden');
+    }
+
+    function exportEventCSV(eventId) {
+      const event = getEvents().find(e => e.id === eventId);
+      const regs = getRegistrations().filter(r => r.eventId === eventId);
+      if (!event) return;
+
+      const headers = ['Ticket ID', 'Participant Name', 'Email', 'Status', 'Registered At', 'Checked In At'];
+      const rows = regs.map(r => [
+        r.ticketCode,
+        `"${r.userName}"`,
+        r.userEmail,
+        r.status === 'checked_in' ? 'Checked In' : 'Registered',
+        `"${r.registeredAt}"`,
+        `"${r.checkedInAt || 'N/A'}"`
+      ]);
+
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(','), ...rows.map(e => e.join(','))].join('
+');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `${event.title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}_attendance_report.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Attendance CSV report downloaded!');
+    }
+
+    // ==========================================
+    // 6. VIEW RENDERERS
+    // ==========================================
+    function renderView() {
+      const app = document.getElementById('app');
+      switch (currentView) {
+        case 'explore': renderExploreView(app); break;
+        case 'auth': renderAuthView(app); break;
+        case 'my-tickets': renderMyTicketsView(app); break;
+        case 'organizer-dashboard': renderOrganizerDashboard(app); break;
+        case 'create-event': renderCreateEventView(app); break;
+        case 'manage-event': renderManageEventView(app, selectedEventIdForManage); break;
+        default: renderExploreView(app);
+      }
+    }
+
+    // VIEW A: EXPLORE EVENTS (CHRISTMAS CELEBRATION EDITION)
+    function renderExploreView(container) {
+      const events = getEvents();
+      const regs = getRegistrations();
+      const user = getCurrentUser();
+
+      container.innerHTML = `
+        <!-- FESTIVE DECEMBER HERO BANNER -->
+        <div class="festive-hero rounded-3xl p-6 sm:p-10 text-white shadow-xl mb-10 border-2 border-amber-300/60">
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-amber-300/40 px-3.5 py-1 rounded-full text-xs font-bold text-amber-200 mb-3">
+                <span>🎅 December 2026 Campus Celebrations</span>
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                Season of Joy, Music & <span class="festive-font text-amber-300 text-4xl sm:text-6xl font-bold">Christmas Magic</span>
+              </h1>
+              <p class="text-rose-100 text-sm sm:text-base mt-3 leading-relaxed">
+                Explore campus holiday galas, winter hackathons, and carol nights. Scan any event’s registration QR code or click below to claim your instant entry pass!
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              ${user && user.role === 'organizer' ? `
+                <button onclick="navigate('create-event')" class="bg-amber-400 hover:bg-amber-300 text-red-950 font-extrabold text-sm px-5 py-3 rounded-2xl shadow-lg inline-flex items-center gap-2 transition">
+                  <i data-lucide="plus-circle" class="w-5 h-5"></i> Host Festive Event
+                </button>
+              ` : `
+                <button onclick="fireFestiveConfetti()" class="bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-semibold text-xs px-4 py-3 rounded-2xl inline-flex items-center gap-2 transition">
+                  🎉 Spread Holiday Cheer
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+
+        <!-- EVENTS GRID -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          ${events.map((evt, idx) => {
+            const eventRegs = regs.filter(r => r.eventId === evt.id);
+            const userReg = user ? eventRegs.find(r => r.userId === user.id) : null;
+            const spotsLeft = Math.max(0, evt.capacity - eventRegs.length);
+            const fillPct = Math.min(100, Math.round((eventRegs.length / evt.capacity) * 100));
+            const isChristmas = evt.category.toLowerCase().includes('christmas') || evt.title.toLowerCase().includes('christmas');
+
+            return `
+              <div class="card-hover bg-white rounded-3xl border-2 ${isChristmas ? 'border-amber-300 ring-2 ring-red-500/10' : 'border-rose-100'} shadow-md flex flex-col justify-between overflow-hidden">
+                <div>
+                  <!-- Colorful Top Ribbon -->
+                  <div class="h-2 w-full ${isChristmas ? 'bg-gradient-to-r from-red-600 via-amber-400 to-emerald-600' : idx % 2 === 0 ? 'bg-gradient-to-r from-emerald-600 to-teal-500' : 'bg-gradient-to-r from-rose-600 to-amber-500'}"></div>
+                  
+                  <div class="p-5 pb-0 flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold px-3 py-1 rounded-full ${isChristmas ? 'bg-red-100 text-red-800 border border-red-200' : 'bg-emerald-50 text-emerald-800 border border-emerald-200'}">
+                      ${isChristmas ? '🎄 ' : '✨ '}${evt.category}
+                    </span>
+                    <span class="text-xs font-extrabold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">${evt.fee}</span>
+                  </div>
+
+                  <div class="p-5">
+                    <h2 class="text-lg font-extrabold text-slate-900 leading-snug">${evt.title}</h2>
+                    <p class="text-slate-600 text-xs mt-2 leading-relaxed">${evt.description}</p>
+                    
+                    <div class="mt-4 pt-3 border-t border-rose-100/80 flex items-center justify-between gap-3">
+                      <div class="space-y-1.5 text-xs text-slate-700">
+                        <div class="flex items-center gap-2">
+                          <i data-lucide="calendar" class="w-4 h-4 text-red-600 shrink-0"></i>
+                          <span class="font-medium">${evt.date} • ${evt.time}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <i data-lucide="map-pin" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                          <span class="font-medium">${evt.venue}</span>
+                        </div>
+                      </div>
+
+                      <!-- MINI SCAN-TO-REGISTER QR WIDGET ON CARD -->
+                      <button onclick="openEventRegQrModal('${evt.id}')" title="Click to enlarge Scan-to-Register QR Code" class="shrink-0 group flex flex-col items-center bg-gradient-to-b from-rose-50 to-emerald-50 hover:from-amber-50 hover:to-amber-100 border border-rose-200 p-2 rounded-2xl transition shadow-sm">
+                        <div id="card-qr-${evt.id}" class="bg-white p-1 rounded-lg"></div>
+                        <span class="text-[9px] font-extrabold uppercase tracking-wider text-red-700 mt-1 flex items-center gap-0.5">
+                          <i data-lucide="scan" class="w-2.5 h-2.5"></i> Scan QR
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-5 pt-0">
+                  <div class="mb-4">
+                    <div class="flex justify-between text-[11px] font-semibold text-slate-500 mb-1">
+                      <span>${eventRegs.length} joined</span>
+                      <span class="text-emerald-700">${spotsLeft} spots left</span>
+                    </div>
+                    <div class="w-full bg-rose-100 h-2 rounded-full overflow-hidden">
+                      <div class="bg-gradient-to-r from-red-600 to-emerald-600 h-full rounded-full" style="width: ${fillPct}%"></div>
+                    </div>
+                  </div>
+
+                  <div class="flex gap-2">
+                    ${userReg ? `
+                      <button onclick="openTicketModal('${userReg.id}')" class="flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-sm">
+                        <i data-lucide="qr-code" class="w-4 h-4"></i> View My Entry Pass
+                      </button>
+                    ` : user && user.role === 'organizer' ? `
+                      <button onclick="navigate('manage-event', '${evt.id}')" class="flex-1 py-2.5 px-4 bg-slate-900 hover:bg-red-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-sm">
+                        <i data-lucide="scan-line" class="w-4 h-4"></i> Gate Scanner & Stats
+                      </button>
+                    ` : `
+                      <button onclick="registerForEvent('${evt.id}')" ${spotsLeft === 0 ? 'disabled' : ''} class="flex-1 py-2.5 px-4 ${spotsLeft === 0 ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white'} font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-sm">
+                        ${spotsLeft === 0 ? 'Sold Out' : '🎁 Register & Get Pass'}
+                      </button>
+                    `}
+                    <button onclick="openEventRegQrModal('${evt.id}')" title="Share Event Registration QR" class="py-2.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold rounded-xl text-xs flex items-center justify-center transition">
+                      <i data-lucide="qr-code" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      // Render mini scannable QR codes on each event card
+      events.forEach(evt => {
+        const el = document.getElementById(`card-qr-${evt.id}`);
+        if (el) {
+          el.innerHTML = '';
+          new QRCode(el, {
+            text: getEventRegistrationUrl(evt.id),
+            width: 52,
+            height: 52,
+            colorDark: '#991b1b',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        }
+      });
+    }
+
+    // VIEW B: AUTHENTICATION (LOGIN / SIGNUP)
+    function renderAuthView(container) {
+      container.innerHTML = `
+        <div class="max-w-md mx-auto bg-white rounded-3xl border-2 border-rose-200 shadow-lg p-6 sm:p-8 mt-4">
+          <div class="text-center mb-5">
+            <span class="text-2xl">🎄</span>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-1">CampusPass Portal</h2>
+            <p class="text-xs text-slate-500">Sign in to access your festive QR tickets or manage events</p>
+          </div>
+
+          <div class="flex border-b border-rose-100 mb-6">
+            <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 pb-3 text-sm font-bold border-b-2 border-red-600 text-red-600">Sign In</button>
+            <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500">Create Account</button>
+          </div>
+
+          <form id="auth-form" onsubmit="handleAuthSubmit(event, 'login')" class="space-y-4">
+            <div id="register-fields" class="hidden space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+                <input type="text" id="auth-name" placeholder="e.g., Alphin Tom" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-red-600" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Account Role</label>
+                <select id="auth-role" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-red-600 bg-white">
+                  <option value="participant">Participant (Student)</option>
+                  <option value="organizer">Event Organizer (Club / Faculty)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">College Email</label>
+              <input type="email" id="auth-email" required placeholder="you@college.edu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-red-600" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+              <input type="password" id="auth-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-red-600" />
+            </div>
+
+            <button type="submit" id="auth-submit-btn" class="w-full py-3 bg-gradient-to-r from-red-600 to-emerald-700 hover:from-red-700 hover:to-emerald-800 text-white font-bold rounded-xl text-sm transition shadow-md">
+              Sign In
+            </button>
+          </form>
+
+          <div class="mt-6 pt-4 border-t border-rose-100 text-xs text-slate-500 space-y-1 bg-rose-50/50 p-3 rounded-xl">
+            <p class="font-bold text-slate-700">Sample Accounts:</p>
+            <p>• Organizer: <span class="font-mono text-red-700">organizer@college.edu</span> / <span class="font-mono">password123</span></p>
+            <p>• Student: <span class="font-mono text-emerald-700">student@college.edu</span> / <span class="font-mono">password123</span></p>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchAuthTab(mode) {
+      const form = document.getElementById('auth-form');
+      const regFields = document.getElementById('register-fields');
+      const tabLogin = document.getElementById('tab-login');
+      const tabReg = document.getElementById('tab-register');
+      const btn = document.getElementById('auth-submit-btn');
+
+      form.setAttribute('onsubmit', `handleAuthSubmit(event, '${mode}')`);
+      if (mode === 'register') {
+        regFields.classList.remove('hidden');
+        document.getElementById('auth-name').required = true;
+        tabReg.className = 'flex-1 pb-3 text-sm font-bold border-b-2 border-red-600 text-red-600';
+        tabLogin.className = 'flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500';
+        btn.textContent = 'Create Account';
+      } else {
+        regFields.classList.add('hidden');
+        document.getElementById('auth-name').required = false;
+        tabLogin.className = 'flex-1 pb-3 text-sm font-bold border-b-2 border-red-600 text-red-600';
+        tabReg.className = 'flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500';
+        btn.textContent = 'Sign In';
+      }
+    }
+
+    // VIEW C: PARTICIPANT "MY TICKETS"
+    function renderMyTicketsView(container) {
+      const user = getCurrentUser();
+      if (!user) return navigate('auth');
+
+      const myRegs = getRegistrations().filter(r => r.userId === user.id);
+      const events = getEvents();
+
+      container.innerHTML = `
+        <div class="mb-6">
+          <h1 class="text-2xl font-extrabold text-slate-900">🎟️ My Festive Event Passes</h1>
+          <p class="text-sm text-slate-600">Show your QR pass at the auditorium gate for instant entry.</p>
+        </div>
+
+        ${myRegs.length === 0 ? `
+          <div class="bg-white rounded-3xl border-2 border-rose-100 p-12 text-center shadow-sm">
+            <span class="text-4xl block mb-2">🎁</span>
+            <h3 class="font-bold text-slate-800">No Passes Yet</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">You haven't registered for any December celebrations yet.</p>
+            <button onclick="navigate('explore')" class="bg-gradient-to-r from-red-600 to-emerald-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-sm">Explore Christmas Events</button>
+          </div>
+        ` : `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${myRegs.map(reg => {
+              const evt = events.find(e => e.id === reg.eventId);
+              if (!evt) return '';
+              return `
+                <div class="bg-white rounded-3xl border-2 border-amber-200 p-5 flex items-center justify-between gap-4 shadow-md">
+                  <div class="space-y-1.5">
+                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${reg.status === 'checked_in' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                      ${reg.status === 'checked_in' ? '✓ Checked In' : '🎄 Active Entry Pass'}
+                    </span>
+                    <h3 class="font-extrabold text-slate-900 text-base">${evt.title}</h3>
+                    <p class="text-xs text-slate-600">${evt.date} • ${evt.time} | ${evt.venue}</p>
+                    <p class="font-mono text-xs font-bold text-red-700 pt-1">ID: ${reg.ticketCode}</p>
+                  </div>
+                  <button onclick="openTicketModal('${reg.id}')" class="shrink-0 bg-gradient-to-br from-red-600 to-emerald-700 hover:opacity-95 text-white p-3.5 rounded-2xl flex flex-col items-center gap-1 transition shadow-md">
+                    <i data-lucide="qr-code" class="w-6 h-6"></i>
+                    <span class="text-[10px] font-bold">Open QR</span>
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    // VIEW D: ORGANIZER DASHBOARD
+    function renderOrganizerDashboard(container) {
+      const user = getCurrentUser();
+      if (!user || user.role !== 'organizer') return navigate('auth');
+
+      const events = getEvents();
+      const regs = getRegistrations();
+      const totalCheckedIn = regs.filter(r => r.status === 'checked_in').length;
+      const turnoutRate = regs.length ? Math.round((totalCheckedIn / regs.length) * 100) : 0;
+
+      container.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <h1 class="text-2xl font-extrabold text-slate-900">🎄 Organizer Command Center</h1>
+            <p class="text-sm text-slate-600">Share event registration QR posters, scan student passes, and export reports.</p>
+          </div>
+          <button onclick="navigate('create-event')" class="bg-gradient-to-r from-red-600 to-emerald-700 hover:from-red-700 hover:to-emerald-800 text-white text-sm font-bold px-5 py-2.5 rounded-xl inline-flex items-center gap-2 shadow-md self-start">
+            <i data-lucide="plus" class="w-4 h-4"></i> Create New Event
+          </button>
+        </div>
+
+        <!-- MACRO KPI CARDS -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="bg-white p-5 rounded-2xl border-2 border-rose-100 shadow-sm">
+            <p class="text-xs font-bold text-slate-400 uppercase">Active Events</p>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">${events.length}</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border-2 border-red-100 shadow-sm">
+            <p class="text-xs font-bold text-red-500 uppercase">Registrations</p>
+            <p class="text-2xl font-extrabold text-red-600 mt-1">${regs.length}</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border-2 border-emerald-100 shadow-sm">
+            <p class="text-xs font-bold text-emerald-600 uppercase">Verified Check-Ins</p>
+            <p class="text-2xl font-extrabold text-emerald-700 mt-1">${totalCheckedIn}</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border-2 border-amber-200 shadow-sm">
+            <p class="text-xs font-bold text-amber-600 uppercase">Turnout Rate</p>
+            <p class="text-2xl font-extrabold text-amber-700 mt-1">${turnoutRate}%</p>
+          </div>
+        </div>
+
+        <!-- EVENTS LIST TABLE -->
+        <div class="bg-white rounded-3xl border-2 border-rose-100 overflow-hidden shadow-md">
+          <div class="px-6 py-4 bg-gradient-to-r from-red-50 to-emerald-50 border-b border-rose-100 flex items-center justify-between">
+            <h2 class="font-extrabold text-slate-800 text-sm">Managed December Events</h2>
+          </div>
+          <div class="divide-y divide-rose-100">
+            ${events.map(evt => {
+              const evtRegs = regs.filter(r => r.eventId === evt.id);
+              const checked = evtRegs.filter(r => r.status === 'checked_in').length;
+              return `
+                <div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-rose-50/40 transition">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-[11px] font-bold bg-red-100 text-red-800 px-2.5 py-0.5 rounded-full">${evt.category}</span>
+                      <span class="text-xs text-slate-500">${evt.date} • ${evt.venue}</span>
+                    </div>
+                    <h3 class="font-extrabold text-slate-900 text-base mt-1">${evt.title}</h3>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-3">
+                    <div class="text-right mr-2">
+                      <p class="text-xs font-bold text-slate-800">${checked} / ${evtRegs.length} Checked In</p>
+                      <p class="text-[11px] text-slate-400">Capacity: ${evt.capacity}</p>
+                    </div>
+                    <button onclick="openEventRegQrModal('${evt.id}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold px-3.5 py-2.5 rounded-xl inline-flex items-center gap-1.5 transition">
+                      <i data-lucide="qr-code" class="w-4 h-4"></i> Registration QR
+                    </button>
+                    <button onclick="navigate('manage-event', '${evt.id}')" class="bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-2 transition shadow-sm">
+                      <i data-lucide="scan-line" class="w-4 h-4"></i> Gate Scanner & Stats
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // VIEW E: CREATE EVENT FORM
+    function renderCreateEventView(container) {
+      container.innerHTML = `
+        <div class="max-w-2xl mx-auto">
+          <button onclick="navigate('organizer-dashboard')" class="text-xs font-bold text-slate-500 hover:text-red-600 inline-flex items-center gap-1 mb-4">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Dashboard
+          </button>
+
+          <div class="bg-white rounded-3xl border-2 border-rose-200 p-6 sm:p-8 shadow-lg">
+            <h1 class="text-xl font-extrabold text-slate-900">🎄 Publish New December Event</h1>
+            <p class="text-xs text-slate-500 mt-1 mb-6">A scannable Registration QR Code will be generated automatically upon publishing.</p>
+
+            <form onsubmit="handleCreateEvent(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Event Title</label>
+                <input type="text" id="evt-title" required placeholder="e.g., Campus Christmas Gala 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+                  <select id="evt-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                    <option>Christmas Special</option>
+                    <option>Cultural</option>
+                    <option>Tech & Coding</option>
+                    <option>Workshop</option>
+                    <option>Sports</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Max Capacity</label>
+                  <input type="number" id="evt-capacity" required min="5" value="150" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Date</label>
+                  <input type="date" id="evt-date" required value="2026-12-23" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Start Time</label>
+                  <input type="text" id="evt-time" required value="06:00 PM" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Venue / Hall</label>
+                  <input type="text" id="evt-venue" required placeholder="e.g., Main Auditorium" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Entry Fee (Optional)</label>
+                  <input type="text" id="evt-fee" value="Free Entry" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Event Description</label>
+                <textarea id="evt-desc" rows="3" required placeholder="Celebrate the holiday season..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3 bg-gradient-to-r from-red-600 to-emerald-700 hover:from-red-700 hover:to-emerald-800 text-white font-bold rounded-xl text-sm transition shadow-md">
+                Publish Event & Generate Registration QR
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    // VIEW F: MANAGE EVENT (QR SCANNER + ANALYTICS + ROSTER)
+    function renderManageEventView(container, eventId) {
+      const event = getEvents().find(e => e.id === eventId);
+      if (!event) return navigate('organizer-dashboard');
+
+      container.innerHTML = `
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <button onclick="navigate('organizer-dashboard')" class="text-xs font-bold text-slate-500 hover:text-red-600 inline-flex items-center gap-1 mb-1">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Organizer Hub
+            </button>
+            <h1 class="text-2xl font-extrabold text-slate-900">${event.title}</h1>
+            <p class="text-xs text-slate-600">${event.date} • ${event.time} | ${event.venue}</p>
+          </div>
+          <div class="flex flex-wrap gap-2 self-start">
+            <button onclick="openEventRegQrModal('${event.id}')" class="bg-white hover:bg-rose-50 text-red-700 border border-red-200 text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-2 shadow-sm">
+              <i data-lucide="qr-code" class="w-4 h-4"></i> Registration QR Poster
+            </button>
+            <button onclick="exportEventCSV('${event.id}')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-2 shadow-sm">
+              <i data-lucide="download" class="w-4 h-4"></i> Download CSV Report
+            </button>
+          </div>
+        </div>
+
+        <!-- TOP GRID: QR SCANNER + LIVE ANALYTICS -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+          
+          <!-- LEFT: QR VERIFICATION DESK (5 cols) -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border-2 border-rose-100 p-6 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                  <i data-lucide="scan-line" class="w-5 h-5 text-red-600"></i> Gate Ticket Scanner
+                </h2>
+                <span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">Live Check-In</span>
+              </div>
+
+              <!-- Camera Container -->
+              <div id="qr-reader" class="hidden w-full rounded-xl overflow-hidden border-2 scanner-box mb-4"></div>
+
+              <div class="flex gap-2 mb-4">
+                <button id="start-cam-btn" onclick="startCameraScanner('${event.id}')" class="flex-1 py-2.5 px-3 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-sm">
+                  <i data-lucide="camera" class="w-4 h-4"></i> Scan Entry Pass via Camera
+                </button>
+                <button id="stop-cam-btn" onclick="stopCameraScanner()" class="hidden flex-1 py-2.5 px-3 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition">
+                  <i data-lucide="camera-off" class="w-4 h-4"></i> Stop Camera
+                </button>
+              </div>
+
+              <!-- Manual Fallback Input -->
+              <div class="border-t border-rose-100 pt-4">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Or Enter / Paste Ticket Code</label>
+                <div class="flex gap-2">
+                  <input type="text" id="manual-code-input" placeholder="e.g., CP-XMAS-SNEHA42" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono uppercase focus:outline-none focus:border-red-600" />
+                  <button onclick="verifyTicketCode(document.getElementById('manual-code-input').value, '${event.id}')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2 rounded-xl">
+                    Verify
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Verification Feedback Banner -->
+            <div id="scan-result-box" class="mt-4">
+              <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-100 text-xs text-slate-600 text-center">
+                Ready to verify participant passes. Duplicate scans are automatically flagged.
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: ATTENDANCE ANALYTICS DASHBOARD (7 cols) -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-rose-100 p-6 shadow-md flex flex-col justify-between">
+            <div>
+              <h2 class="font-extrabold text-slate-900 text-base mb-4">Real-Time Attendance Analytics</h2>
+              <div id="event-kpi-strip" class="grid grid-cols-3 gap-3 mb-6"></div>
+            </div>
+            <div class="h-52 w-full">
+              <canvas id="attendanceChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- PARTICIPANT ROSTER TABLE -->
+        <div class="bg-white rounded-3xl border-2 border-rose-100 overflow-hidden shadow-md">
+          <div class="px-6 py-4 bg-gradient-to-r from-red-50 to-emerald-50 border-b border-rose-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 class="font-extrabold text-slate-900 text-sm">Participant Roster & Check-In Log</h2>
+            <input type="text" id="roster-search" onkeyup="refreshManageEventStats('${event.id}')" placeholder="Search name or ticket ID..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs w-full sm:w-64 bg-white" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                  <th class="py-3 px-5">Participant</th>
+                  <th class="py-3 px-5">Ticket ID</th>
+                  <th class="py-3 px-5">Status</th>
+                  <th class="py-3 px-5">Check-In Time</th>
+                  <th class="py-3 px-5 text-right">Quick Action</th>
+                </tr>
+              </thead>
+              <tbody id="roster-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      refreshManageEventStats(eventId);
+    }
+
+    function refreshManageEventStats(eventId) {
+      const event = getEvents().find(e => e.id === eventId);
+      const allRegs = getRegistrations().filter(r => r.eventId === eventId);
+      const checkedInCount = allRegs.filter(r => r.status === 'checked_in').length;
+      const pendingCount = allRegs.length - checkedInCount;
+      const remainingCap = Math.max(0, event.capacity - allRegs.length);
+      const rate = allRegs.length ? Math.round((checkedInCount / allRegs.length) * 100) : 0;
+
+      const kpiStrip = document.getElementById('event-kpi-strip');
+      if (kpiStrip) {
+        kpiStrip.innerHTML = `
+          <div class="bg-red-50/70 p-3.5 rounded-2xl border border-red-100">
+            <p class="text-[11px] font-bold text-red-700">Registered</p>
+            <p class="text-xl font-extrabold text-slate-900 mt-0.5">${allRegs.length} <span class="text-xs font-normal text-slate-500">/ ${event.capacity}</span></p>
+          </div>
+          <div class="bg-emerald-50/70 p-3.5 rounded-2xl border border-emerald-200">
+            <p class="text-[11px] font-bold text-emerald-700">Checked In</p>
+            <p class="text-xl font-extrabold text-emerald-700 mt-0.5">${checkedInCount}</p>
+          </div>
+          <div class="bg-amber-50/80 p-3.5 rounded-2xl border border-amber-200">
+            <p class="text-[11px] font-bold text-amber-700">Turnout Rate</p>
+            <p class="text-xl font-extrabold text-amber-700 mt-0.5">${rate}%</p>
+          </div>
+        `;
+      }
+
+      const ctx = document.getElementById('attendanceChart');
+      if (ctx) {
+        if (analyticsChartInstance) analyticsChartInstance.destroy();
+        analyticsChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['Checked In', 'Pending Arrival', 'Open Capacity'],
+            datasets: [{
+              label: 'Headcount',
+              data: [checkedInCount, pendingCount, remainingCap],
+              backgroundColor: ['#16a34a', '#dc2626', '#fde68a'],
+              borderRadius: 10,
+              barThickness: 40
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, grid: { color: '#fef2f2' } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+
+      const searchVal = (document.getElementById('roster-search')?.value || '').toLowerCase();
+      const filtered = allRegs.filter(r =>
+        r.userName.toLowerCase().includes(searchVal) ||
+        r.ticketCode.toLowerCase().includes(searchVal) ||
+        r.userEmail.toLowerCase().includes(searchVal)
+      );
+
+      const tbody = document.getElementById('roster-tbody');
+      if (tbody) {
+        tbody.innerHTML = filtered.length === 0 ? `
+          <tr><td colspan="5" class="py-8 text-center text-slate-400">No matching participants found.</td></tr>
+        ` : filtered.map(r => `
+          <tr class="hover:bg-rose-50/40">
+            <td class="py-3.5 px-5">
+              <p class="font-bold text-slate-800">${r.userName}</p>
+              <p class="text-[11px] text-slate-400">${r.userEmail}</p>
+            </td>
+            <td class="py-3.5 px-5 font-mono font-bold text-red-700">${r.ticketCode}</td>
+            <td class="py-3.5 px-5">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${r.status === 'checked_in' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                ${r.status === 'checked_in' ? 'Checked In' : 'Registered'}
+              </span>
+            </td>
+            <td class="py-3.5 px-5 text-slate-500">${r.checkedInAt || '—'}</td>
+            <td class="py-3.5 px-5 text-right">
+              ${r.status !== 'checked_in' ? `
+                <button onclick="verifyTicketCode('${r.ticketCode}', '${eventId}')" class="text-xs font-bold text-emerald-700 hover:text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg">
+                  Check In
+                </button>
+              ` : `
+                <span class="text-[11px] text-emerald-700 font-bold">Verified ✓</span>
+              `}
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // ==========================================
+    // 7. INITIALIZE APP & HANDLE QR SCAN URLS
+    // ==========================================
+    seedDatabase();
+    renderNavbar();
+    renderView();
+    lucide.createIcons();
+
+    // Auto-handle direct registration when a participant scans an event's Registration QR code
+    (function handleIncomingRegistrationLink() {
+      const params = new URLSearchParams(window.location.search);
+      const regEventId = params.get('register');
+      if (regEventId) {
+        // Clean URL parameter without reloading
+        window.history.replaceState({}, document.title, window.location.pathname);
+        registerForEvent(regEventId);
+      }
+    })();
+  </script>
+</body>
+</html>
