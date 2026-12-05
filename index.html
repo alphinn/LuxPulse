@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusPass — December & Christmas Edition</title>
+  <title>LUX PULSE — December & Christmas Edition</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
   <!-- QR Code Generator -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <!-- HTML5 QR Code Scanner -->
@@ -23,7 +23,7 @@
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background: linear-gradient(135deg, #fff1f2 0%, #fefce8 50%, #ecfdf5 100%);
+      background: #f1f4f9;
       overflow-x: hidden;
     }
     .festive-font {
@@ -66,29 +66,7 @@
       z-index: 30;
     }
 
-    /* Decorative String Lights */
-    .light-strand {
-      display: flex;
-      justify-content: space-around;
-      padding: 4px 0;
-      background: #14532d;
-      overflow: hidden;
-    }
-    .bulb {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      animation: twinkle 1.6s infinite alternate;
-    }
-    .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 8px #ef4444; animation-delay: 0.1s; }
-    .bulb:nth-child(4n+2) { background: #facc15; box-shadow: 0 0 8px #facc15; animation-delay: 0.5s; }
-    .bulb:nth-child(4n+3) { background: #34d399; box-shadow: 0 0 8px #34d399; animation-delay: 0.9s; }
-    .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; animation-delay: 1.3s; }
-    @keyframes twinkle {
-      0% { opacity: 0.45; transform: scale(0.9); }
-      100% { opacity: 1; transform: scale(1.15); }
-    }
-
+    
     /* ---- Edit Event (new, scoped styles only) ---- */
     .edit-field {
       width: 100%;
@@ -126,6 +104,99 @@
     }
     .edit-modal-scroll::-webkit-scrollbar { width: 6px; }
     .edit-modal-scroll::-webkit-scrollbar-thumb { background: #fecdd3; border-radius: 9999px; }
+
+    /* ---- LUX PULSE theme ---- */
+    body{background:radial-gradient(1100px 480px at 88% -8%,rgba(255,122,26,.10),transparent 62%),#f1f4f9}
+    body .border-2{border-width:1px}
+    body .border-rose-100,body .border-rose-200,body .border-amber-200,body .border-amber-300,body .border-red-100{border-color:#e3e8f1}
+    body .rounded-3xl{border-radius:1.1rem}
+    body .shadow-md,body .shadow-lg,body .shadow-xl{box-shadow:0 1px 2px rgba(11,18,32,.05),0 14px 30px -18px rgba(11,18,32,.28)}
+    body .from-red-600{background-image:linear-gradient(135deg,#ff8a2b,#ea580c)}
+    body .from-red-600:hover{background-image:linear-gradient(135deg,#ea580c,#c2410c)}
+    body .from-red-700.via-red-600,body .from-emerald-800.via-emerald-700{background-image:linear-gradient(120deg,#0b1220,#10243e 60%,#0f3b2e)}
+    body .text-red-600{color:#ea580c}
+    body h1{font-family:'Unbounded',sans-serif;letter-spacing:-.01em}
+    .brand{font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(1.45rem,3.2vw,2.2rem);letter-spacing:.01em;color:#0b1220;line-height:1}
+    .brand i{font-style:normal;color:#ff7a1a}
+    .pdot{width:9px;height:9px;border-radius:50%;background:#ff7a1a;position:relative;display:inline-block;margin-top:6px}
+    .pdot::after,.t-ico::after{content:"";position:absolute;inset:0;border-radius:50%;animation:ring 2.2s ease-out infinite}
+    .pdot::after{background:#ff7a1a}
+    @keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.3);opacity:0}}
+    /* hanging ball + bell: gust-driven damped swing, glint sweep, bell-strike ripples */
+    .orn{position:absolute;top:100%;right:6%;display:flex;align-items:flex-start;gap:26px;z-index:45;pointer-events:none}
+    .sw{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:gust 7s ease-in-out infinite;--d:1}
+    .sw.b{--d:-1;animation-delay:.35s;pointer-events:auto;cursor:pointer}
+    @keyframes gust{0%,52%,100%{transform:rotate(0)}4%{transform:rotate(calc(18deg*var(--d)))}12%{transform:rotate(calc(-13deg*var(--d)))}20%{transform:rotate(calc(9deg*var(--d)))}28%{transform:rotate(calc(-5deg*var(--d)))}38%{transform:rotate(calc(2deg*var(--d)))}}
+    .str{width:1.5px;background:linear-gradient(#e7c873,#b8913a)}
+    .sw.a .str{height:34px}.sw.b .str{height:58px}
+    .cap{width:13px;height:8px;border-radius:3px 3px 1px 1px;background:linear-gradient(#f9e29a,#c9962b)}
+    .ball{width:46px;height:46px;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 32% 28%,#ff8f6b,#d91b1b 52%,#7a0e0e);box-shadow:inset -5px -6px 10px rgba(0,0,0,.28),0 6px 12px -4px rgba(120,10,10,.5)}
+    .ball::before{content:"";position:absolute;left:0;right:0;top:44%;height:6px;background:linear-gradient(90deg,transparent,#f9e29a,transparent)}
+    .ball::after{content:"";position:absolute;top:-30%;bottom:-30%;width:40%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:glint 7s ease-in-out infinite}
+    @keyframes glint{0%,10%{left:-60%}30%,100%{left:130%}}
+    .bell{position:relative}
+    .clap{transform-origin:24px 30px;animation:clap 7s ease-in-out infinite .35s}
+    @keyframes clap{0%,52%,100%{transform:rotate(0)}6%{transform:rotate(26deg)}12%{transform:rotate(-24deg)}18%{transform:rotate(18deg)}26%{transform:rotate(-10deg)}34%{transform:rotate(4deg)}}
+    .rip{position:absolute;left:50%;top:62%;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid #f5c451;border-radius:50%;opacity:0;animation:rip 7s ease-out infinite .35s}
+    .rip.r2{animation-delay:.6s}
+    @keyframes rip{0%,3%{transform:scale(.3);opacity:0}6%{opacity:.9}26%{transform:scale(2.4);opacity:0}100%{opacity:0}}
+    @media(max-width:640px){.orn{right:3%;transform:scale(.7);transform-origin:top right}}
+    /* hero + category dashboard */
+    .hero2{border-radius:1.4rem;padding:clamp(1.25rem,3vw,2.25rem);color:#fff;background:radial-gradient(600px 260px at 8% 0,rgba(255,122,26,.22),transparent 65%),linear-gradient(120deg,#0b1220,#10243e 58%,#0f3b2e);box-shadow:0 24px 50px -28px rgba(11,18,32,.7);margin-bottom:2rem;position:relative;overflow:hidden}
+    .h-row{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+    .h-chip{display:inline-block;font-size:.72rem;font-weight:700;color:#ffd7b0;border:1px solid rgba(255,255,255,.2);padding:.25rem .7rem;border-radius:99px;margin-bottom:.75rem}
+    .h-title{font-size:clamp(1.7rem,4.2vw,2.9rem);font-weight:800;line-height:1.08;max-width:18ch}
+    .h-sub{margin-top:.7rem;color:#b8c4d8;font-size:.95rem;max-width:46ch}
+    .host-btn{background:#ff7a1a;color:#0b1220;font-weight:800;font-size:.85rem;padding:.75rem 1.2rem;border-radius:.8rem;display:inline-flex;align-items:center;gap:.5rem}
+    .dash{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+    @media(min-width:1024px){.dash{grid-template-columns:repeat(4,1fr)}}
+    .tile{--c:#fff;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:1rem;border-radius:1rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s;cursor:pointer}
+    .tile:hover{transform:translateY(-3px);background:rgba(255,255,255,.09);border-color:var(--c)}
+    .tile.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 30px -8px var(--c);background:rgba(255,255,255,.1)}
+    .t-ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:1.15rem;background:rgba(255,255,255,.08);position:relative;margin-bottom:.7rem}
+    .t-ico::after{border:1.5px solid var(--c)}
+    .t-name{font-weight:800;font-size:.95rem}
+    .t-num{font-size:.75rem;color:#b8c4d8;margin-top:.15rem}.t-num b{color:var(--c);font-size:1.05rem}
+    .ecg{width:100%;height:26px;margin-top:.7rem;overflow:visible}
+    .ecg path{fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0;animation:ecg 2.4s ease-in-out infinite;filter:drop-shadow(0 0 4px var(--c))}
+    .tile:nth-child(2) .ecg path{animation-delay:.3s}.tile:nth-child(3) .ecg path{animation-delay:.6s}.tile:nth-child(4) .ecg path{animation-delay:.9s}
+    @keyframes ecg{0%{stroke-dashoffset:1;opacity:1}55%{stroke-dashoffset:0;opacity:1}85%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+    .list-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 1rem}
+    .list-head h2{font-weight:800;font-size:1.15rem;color:#0b1220}.list-head small{margin-left:.5rem;font-size:.75rem;color:#64748b}
+    .list-head button{font-size:.78rem;font-weight:700;color:#ea580c}
+    /* event cards: compact face, full details on hover */
+    .egrid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+    .ecard{--a:#fb923c;--bg:#1e293b;--pat:none;position:relative;height:340px;border-radius:1.1rem;overflow:hidden;color:#fff;isolation:isolate;background:var(--bg);box-shadow:0 16px 34px -20px rgba(11,18,32,.6);transition:transform .35s,box-shadow .35s}
+    .ecard:hover{transform:translateY(-4px);box-shadow:0 26px 40px -22px rgba(11,18,32,.75)}
+    .ecard::before{content:attr(data-ico);position:absolute;right:-14px;bottom:-26px;font-size:150px;line-height:1;opacity:.16;z-index:-1;transform:rotate(-12deg);transition:transform .6s}
+    .ecard:hover::before{transform:rotate(0) scale(1.1)}
+    .ecard::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--pat)}
+    .face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:1.3rem 1.1rem 1.1rem;text-align:center}
+    .etitle{font-weight:800;font-size:1.05rem;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+    .qrbtn{background:#fff;padding:8px;border-radius:.8rem;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);transition:transform .25s}.qrbtn:hover{transform:scale(1.05)}
+    .spots{font-size:.78rem;font-weight:700;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2);padding:.3rem .8rem;border-radius:99px;backdrop-filter:blur(4px)}.spots b{color:var(--a)}
+    .detail{position:absolute;inset:0;z-index:2;background:rgba(255,255,255,.97);color:#1e293b;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.2,1);border-top:4px solid var(--a)}
+    .ecard:hover .detail,.ecard:focus-within .detail,.ecard.open .detail{transform:none}
+    .d-top{display:flex;justify-content:space-between;align-items:center}
+    .d-cat{font-size:.68rem;font-weight:800;background:#0b1220;color:#fff;padding:.2rem .6rem;border-radius:99px}.d-fee{font-size:.72rem;font-weight:800;color:#9a3412}
+    .d-desc{font-size:.76rem;line-height:1.45;color:#475569;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+    .d-meta{font-size:.74rem;font-weight:600;display:grid;gap:.2rem}.d-meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .d-bar{height:6px;border-radius:9px;background:#e5e9f1;overflow:hidden}.d-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),#ff7a1a)}
+    .d-foot{display:flex;justify-content:space-between;font-size:.68rem;color:#64748b;font-weight:600}
+    .d-act{margin-top:auto;display:flex;gap:.4rem}
+    .rbtn{flex:1;background:var(--a);color:#111;font-weight:800;font-size:.76rem;padding:.6rem;border-radius:.7rem;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
+    .rbtn:disabled{background:#e2e8f0;color:#94a3b8;cursor:not-allowed}.sbtn{padding:.6rem .7rem;border-radius:.7rem;background:#0b1220;color:#fff}
+    .tile:focus-visible,.ecard:focus-visible{outline:2px solid #ff7a1a;outline-offset:3px}
+    /* per-event themes */
+    .th-xmas{--a:#f5c451;--bg:linear-gradient(160deg,#7f1d1d,#14532d);--pat:radial-gradient(rgba(255,255,255,.35) 1.5px,transparent 2px) 0 0/22px 22px}
+    .th-tech{--a:#22d3ee;--bg:linear-gradient(160deg,#0b1b3a,#0e3a6b);--pat:linear-gradient(rgba(34,211,238,.14) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(34,211,238,.14) 1px,transparent 1px) 0 0/24px 24px}
+    .th-cyber{--a:#4ade80;--bg:linear-gradient(160deg,#04100a,#06361f);--pat:repeating-linear-gradient(0deg,rgba(74,222,128,.12) 0 2px,transparent 2px 5px)}
+    .th-football{--a:#fde047;--bg:linear-gradient(160deg,#14532d,#16a34a);--pat:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 34px,transparent 34px 68px)}
+    .th-badminton{--a:#a7f3d0;--bg:linear-gradient(160deg,#0c4a6e,#0891b2);--pat:repeating-linear-gradient(135deg,rgba(255,255,255,.09) 0 2px,transparent 2px 16px)}
+    .th-cultural{--a:#fbbf24;--bg:linear-gradient(160deg,#7c2d12,#be123c);--pat:radial-gradient(rgba(251,191,36,.3) 0 3px,transparent 4px) 0 0/28px 28px,radial-gradient(rgba(251,191,36,.15) 0 8px,transparent 9px) 14px 14px/28px 28px}
+    .th-cine{--a:#fbbf24;--bg:linear-gradient(160deg,#0a0a0a,#2b2110);--pat:radial-gradient(circle at 50% -10%,rgba(251,191,36,.35),transparent 55%),repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 8px,transparent 8px 20px) 8px 0/10px 100% no-repeat,repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 8px,transparent 8px 20px) calc(100% - 8px) 0/10px 100% no-repeat}
+    .th-workshop{--a:#c4b5fd;--bg:linear-gradient(160deg,#1e1b4b,#4c1d95);--pat:repeating-linear-gradient(90deg,rgba(167,139,250,.16) 0 10px,transparent 10px 26px)}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col relative">
@@ -133,32 +204,19 @@
   <!-- AMBIENT SNOWFALL LAYER -->
   <canvas id="snow-canvas"></canvas>
 
-  <!-- FESTIVE STRING LIGHTS HEADER ACCENT -->
-  <div class="light-strand" aria-hidden="true">
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-  </div>
-
   <!-- TOP NAVIGATION -->
-  <nav class="bg-white/95 backdrop-blur-md border-b border-rose-200/80 sticky top-0 z-40 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 cursor-pointer group" onclick="navigate('explore')">
-        <div class="bg-gradient-to-br from-red-600 to-emerald-700 text-white p-2 rounded-xl shadow-md group-hover:scale-105 transition">
-          <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
-        </div>
-        <div>
-          <span class="font-extrabold text-lg tracking-tight text-slate-900">Campus<span class="text-red-600">Pass</span></span>
-          <span class="hidden sm:inline-block ml-2 text-[11px] font-bold uppercase tracking-wider bg-gradient-to-r from-red-100 to-amber-100 text-red-800 border border-red-200 px-2.5 py-0.5 rounded-full">
-            🎄 Dec '26 Fest
-          </span>
-        </div>
+  <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('explore')">
+        <span class="brand"><i>L</i>UX <i>PU</i>LSE</span><span class="pdot" aria-hidden="true"></span>
       </div>
-
-      <!-- Navigation Links (Dynamic based on Auth) -->
       <div id="nav-links" class="flex items-center gap-2 sm:gap-4"></div>
+    </div>
+    <div class="orn">
+      <div class="sw a"><span class="str"></span><span class="cap"></span><div class="ball"></div></div>
+      <div class="sw b" onclick="ringBell(this)" title="Ring the bell"><span class="str"></span>
+        <div class="bell"><svg viewBox="0 0 48 54" width="44" height="50"><defs><linearGradient id="bellg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#c58a1b"/></linearGradient></defs><path d="M24 3c-2 0-3 1-3 3-8 2-12 8-12 16v9l-5 8h40l-5-8V22c0-8-4-14-12-16 0-2-1-3-3-3z" fill="url(#bellg)"/><circle class="clap" cx="24" cy="45" r="5" fill="#b4791a"/></svg><i class="rip"></i><i class="rip r2"></i></div>
+      </div>
     </div>
   </nav>
 
@@ -281,6 +339,7 @@
                 <option>Tech &amp; Coding</option>
                 <option>Workshop</option>
                 <option>Sports</option>
+                <option>Cine Quest</option>
               </select>
             </div>
             <div>
@@ -332,7 +391,7 @@
   <!-- FOOTER -->
   <footer class="bg-white/90 border-t border-rose-200/70 py-6 mt-12 relative z-10">
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span>🎄 <strong>CampusPass</strong> • December Celebration & Event Operations Platform</span>
+      <span>🎄 <strong>LUX PULSE</strong> • December Celebration & Event Operations Platform</span>
       <button onclick="resetDemoData()" class="text-slate-400 hover:text-red-600 underline">Reset Default Events</button>
     </div>
   </footer>
@@ -410,6 +469,90 @@
     let activeRegQrEventId = null;
     let activeRegQrUrl = '';
 
+
+    // ---- Additional featured events (merged into existing data if missing) ----
+    const EXTRA_SEED_EVENTS = [
+      {
+        id: 'evt_201',
+        organizerId: 'u_org_1',
+        title: '🚀 NexGen National Hackathon 2026',
+        category: 'Tech & Coding',
+        date: '2026-12-11',
+        time: '09:00 AM',
+        venue: 'Innovation Hub & Central Arena',
+        capacity: 300,
+        fee: '₹199 / team',
+        description: 'A 24-hour national-level hackathon open to teams from colleges across India. Build solutions in AI, FinTech, HealthTech and Smart Campus tracks, with mentor rounds, a live judging panel and a ₹1,00,000 prize pool. Teams of 2–4 members.'
+      },
+      {
+        id: 'evt_202',
+        organizerId: 'u_org_1',
+        title: '🛡️ CyberShield National CTF Championship',
+        category: 'Tech & Coding',
+        date: '2026-12-16',
+        time: '10:00 AM',
+        venue: 'Computer Science Block, Lab Complex',
+        capacity: 200,
+        fee: '₹149 / participant',
+        description: 'A national Capture-the-Flag contest with web exploitation, cryptography, reverse engineering and forensics challenges. Solo and duo entries from any college are welcome, with a live scoreboard and certificates for the top 10.'
+      },
+      {
+        id: 'evt_203',
+        organizerId: 'u_org_1',
+        title: '⚽ All-India Inter-University Football Cup',
+        category: 'Sports',
+        date: '2026-12-19',
+        time: '08:00 AM',
+        venue: 'University Stadium',
+        capacity: 400,
+        fee: '₹500 / team',
+        description: 'A national-level knockout football tournament with university teams from across the country. 7-a-side format, floodlit finals, certified referees and a trophy plus cash prizes for the top three teams. Spectators are welcome.'
+      },
+      {
+        id: 'evt_204',
+        organizerId: 'u_org_1',
+        title: '🏸 National Badminton Open — Singles & Doubles',
+        category: 'Sports',
+        date: '2026-12-20',
+        time: '08:30 AM',
+        venue: 'Indoor Sports Complex',
+        capacity: 160,
+        fee: '₹300 / player',
+        description: 'A national-level inter-college badminton championship with men’s, women’s and mixed categories across singles and doubles. Played on 6 synthetic courts under BWF-style rules, with medals for the top four in every category.'
+      },
+      {
+        id: 'evt_205',
+        organizerId: 'u_org_1',
+        title: '🎭 Tharang 2026 — Winter Cultural Night',
+        category: 'Cultural',
+        date: '2026-12-26',
+        time: '05:00 PM',
+        venue: 'Open Air Theatre',
+        capacity: 500,
+        fee: 'Free Entry',
+        description: 'An evening of classical and folk dance, live band performances, mono-act, group song and fashion showcase from student clubs across campus. Come early for food stalls, art walls and a Malabar-style street food corner.'
+      },
+      {
+        id: 'evt_206',
+        organizerId: 'u_org_1',
+        title: '🎬 Cine Quest 2026 — The Ultimate Film Challenge',
+        category: 'Cine Quest',
+        date: '2026-12-28',
+        time: '02:00 PM',
+        venue: 'Mini Theatre, Media Block',
+        capacity: 150,
+        fee: '₹49',
+        description: 'A team-based film buff challenge: cinema trivia, dialogue and background-score rounds, guess-the-frame, scene recreation and a short-film screening. Teams of 3 compete across Indian and world cinema for the Cine Quest trophy.'
+      }
+    ];
+
+    function addMissingSeedEvents() {
+      const events = getEvents();
+      const have = new Set(events.map(e => e.id));
+      const missing = EXTRA_SEED_EVENTS.filter(e => !have.has(e.id));
+      if (missing.length) saveEvents([...events, ...missing]);
+    }
+
     function seedDatabase() {
       if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
         const users = [
@@ -472,6 +615,8 @@
         ];
         localStorage.setItem(STORAGE_KEYS.REGISTRATIONS, JSON.stringify(registrations));
       }
+
+      addMissingSeedEvents();
     }
 
     // Data Helpers
@@ -620,7 +765,7 @@
         saveUsers(users);
         authenticatedUser = newUser;
         setCurrentUser(newUser);
-        showToast('Account created! Welcome to CampusPass 🎄');
+        showToast('Account created! Welcome to LUX PULSE 🎄');
       }
 
       const pendingRegEventId = sessionStorage.getItem('pending_reg_event');
@@ -1055,141 +1200,113 @@
       }
     }
 
-    // VIEW A: EXPLORE EVENTS (CHRISTMAS CELEBRATION EDITION)
+    // VIEW A: EXPLORE EVENTS (LUX PULSE)
+    let exploreFilter = null;
+    const DASH_CATS = [['Tech & Coding','💻','#22d3ee'],['Sports','🏆','#4ade80'],['Workshop','🛠️','#a78bfa'],['Cine Quest','🎬','#fbbf24']];
+
+    function themeFor(e) {
+      const c = (e.category || '').toLowerCase(), t = (e.title || '').toLowerCase();
+      if (e.id === 'evt_202' || t.includes('ctf') || t.includes('cyber')) return ['cyber', '🛡️'];
+      if (e.id === 'evt_203' || t.includes('football')) return ['football', '⚽'];
+      if (e.id === 'evt_204' || t.includes('badminton')) return ['badminton', '🏸'];
+      if (c.includes('christmas') || t.includes('christmas')) return ['xmas', '🎄'];
+      if (c.includes('tech')) return ['tech', '💻'];
+      if (c.includes('sport')) return ['football', '🏆'];
+      if (c.includes('cine')) return ['cine', '🎬'];
+      if (c.includes('cultur')) return ['cultural', '🎭'];
+      if (c.includes('workshop')) return ['workshop', '📊'];
+      return ['tech', '✨'];
+    }
+    function setExploreFilter(c) { exploreFilter = exploreFilter === c ? null : c; renderView(); lucide.createIcons(); }
+    function countUp() {
+      document.querySelectorAll('.cnt').forEach(el => {
+        const to = +el.dataset.to; let st = null;
+        const f = ts => { st = st || ts; const p = Math.min(1, (ts - st) / 900); el.textContent = Math.round(to * p); if (p < 1) requestAnimationFrame(f); };
+        requestAnimationFrame(f);
+      });
+    }
+    function ringBell(el) {
+      el.animate([{transform:'rotate(0)'},{transform:'rotate(-30deg)'},{transform:'rotate(24deg)'},{transform:'rotate(-14deg)'},{transform:'rotate(6deg)'},{transform:'rotate(0)'}], {duration:1400, easing:'ease-out'});
+      fireFestiveConfetti();
+      try {
+        const ac = new (window.AudioContext || window.webkitAudioContext)();
+        [1318, 1976].forEach(fq => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = fq; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.08, ac.currentTime); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + 1.4); o.start(); o.stop(ac.currentTime + 1.4); });
+      } catch (e) { /* audio optional */ }
+    }
+
     function renderExploreView(container) {
-      const events = getEvents();
-      const regs = getRegistrations();
-      const user = getCurrentUser();
+      const events = getEvents(), regs = getRegistrations(), user = getCurrentUser();
+      const taken = id => regs.filter(r => r.eventId === id).length;
+
+      const tiles = DASH_CATS.map(([name, ico, col]) => {
+        const list = events.filter(e => e.category === name);
+        const spots = list.reduce((a, e) => a + Math.max(0, e.capacity - taken(e.id)), 0);
+        return `
+          <button class="tile ${exploreFilter === name ? 'on' : ''}" style="--c:${col}" onclick="setExploreFilter('${name}')" aria-pressed="${exploreFilter === name}">
+            <span class="t-ico">${ico}</span>
+            <span class="t-name">${name}</span>
+            <span class="t-num"><b class="cnt" data-to="${list.length}">0</b> events · <b class="cnt" data-to="${spots}">0</b> spots open</span>
+            <svg class="ecg" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 14H30l5-10 8 22 6-12H120"/></svg>
+          </button>`;
+      }).join('');
+
+      const shown = events.filter(e => !exploreFilter || e.category === exploreFilter);
+      const cards = shown.map(evt => {
+        const eventRegs = regs.filter(r => r.eventId === evt.id);
+        const userReg = user ? eventRegs.find(r => r.userId === user.id) : null;
+        const spotsLeft = Math.max(0, evt.capacity - eventRegs.length);
+        const fillPct = Math.min(100, Math.round((eventRegs.length / evt.capacity) * 100));
+        const [th, ico] = themeFor(evt);
+        const action = userReg
+          ? `<button onclick="openTicketModal('${userReg.id}')" class="rbtn"><i data-lucide="qr-code" class="w-4 h-4"></i> View my pass</button>`
+          : user && user.role === 'organizer'
+            ? `<button onclick="navigate('manage-event','${evt.id}')" class="rbtn"><i data-lucide="scan-line" class="w-4 h-4"></i> Scanner & stats</button>`
+            : `<button onclick="registerForEvent('${evt.id}')" ${spotsLeft === 0 ? 'disabled' : ''} class="rbtn">${spotsLeft === 0 ? 'Sold out' : 'Register & get pass'}</button>`;
+        return `
+          <article class="ecard th-${th}" data-ico="${ico}" tabindex="0" onclick="if(matchMedia('(hover:none)').matches)this.classList.toggle('open')">
+            <div class="face">
+              <h2 class="etitle">${evt.title}</h2>
+              <button class="qrbtn" onclick="event.stopPropagation();openEventRegQrModal('${evt.id}')" title="Enlarge registration QR" aria-label="Enlarge registration QR"><div id="card-qr-${evt.id}"></div></button>
+              <div class="spots">${spotsLeft === 0 ? 'Sold out' : `<b>${spotsLeft}</b> spots left`}</div>
+            </div>
+            <div class="detail">
+              <div class="d-top"><span class="d-cat">${evt.category}</span><span class="d-fee">${evt.fee}</span></div>
+              <p class="d-desc">${evt.description}</p>
+              <div class="d-meta"><span>📅 ${evt.date} • ${evt.time}</span><span>📍 ${evt.venue}</span></div>
+              <div class="d-bar"><i style="width:${fillPct}%"></i></div>
+              <div class="d-foot"><span>${eventRegs.length} joined</span><span>${spotsLeft} left</span></div>
+              <div class="d-act">${action}<button class="sbtn" onclick="event.stopPropagation();openEventRegQrModal('${evt.id}')" aria-label="Share registration QR"><i data-lucide="qr-code" class="w-4 h-4"></i></button></div>
+            </div>
+          </article>`;
+      }).join('');
 
       container.innerHTML = `
-        <!-- FESTIVE DECEMBER HERO BANNER -->
-        <div class="festive-hero rounded-3xl p-6 sm:p-10 text-white shadow-xl mb-10 border-2 border-amber-300/60">
-          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="max-w-2xl">
-              <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-amber-300/40 px-3.5 py-1 rounded-full text-xs font-bold text-amber-200 mb-3">
-                <span>🎅 December 2026 Campus Celebrations</span>
-              </div>
-              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                Season of Joy, Music & <span class="festive-font text-amber-300 text-4xl sm:text-6xl font-bold">Christmas Magic</span>
-              </h1>
-              <p class="text-rose-100 text-sm sm:text-base mt-3 leading-relaxed">
-                Explore campus holiday galas, winter hackathons, and carol nights. Scan any event’s registration QR code or click below to claim your instant entry pass!
-              </p>
+        <section class="hero2">
+          <div class="h-row">
+            <div>
+              <span class="h-chip">December 2026 season</span>
+              <h1 class="h-title">Every event has a pulse.</h1>
+              <p class="h-sub">Browse what's on, register in one tap and walk in with your QR pass.</p>
             </div>
-            <div class="flex flex-wrap gap-3 shrink-0">
-              ${user && user.role === 'organizer' ? `
-                <button onclick="navigate('create-event')" class="bg-amber-400 hover:bg-amber-300 text-red-950 font-extrabold text-sm px-5 py-3 rounded-2xl shadow-lg inline-flex items-center gap-2 transition">
-                  <i data-lucide="plus-circle" class="w-5 h-5"></i> Host Festive Event
-                </button>
-              ` : `
-                <button onclick="fireFestiveConfetti()" class="bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-semibold text-xs px-4 py-3 rounded-2xl inline-flex items-center gap-2 transition">
-                  🎉 Spread Holiday Cheer
-                </button>
-              `}
-            </div>
+            ${user && user.role === 'organizer' ? `<button onclick="navigate('create-event')" class="host-btn"><i data-lucide="plus-circle" class="w-5 h-5"></i> Host an event</button>` : ''}
           </div>
+          <div class="dash">${tiles}</div>
+        </section>
+        <div class="list-head">
+          <h2>${exploreFilter || 'All events'}<small>${shown.length} listed</small></h2>
+          ${exploreFilter ? `<button onclick="setExploreFilter(exploreFilter)">Show all events</button>` : ''}
         </div>
-
-        <!-- EVENTS GRID -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          ${events.map((evt, idx) => {
-            const eventRegs = regs.filter(r => r.eventId === evt.id);
-            const userReg = user ? eventRegs.find(r => r.userId === user.id) : null;
-            const spotsLeft = Math.max(0, evt.capacity - eventRegs.length);
-            const fillPct = Math.min(100, Math.round((eventRegs.length / evt.capacity) * 100));
-            const isChristmas = evt.category.toLowerCase().includes('christmas') || evt.title.toLowerCase().includes('christmas');
-
-            return `
-              <div class="card-hover bg-white rounded-3xl border-2 ${isChristmas ? 'border-amber-300 ring-2 ring-red-500/10' : 'border-rose-100'} shadow-md flex flex-col justify-between overflow-hidden">
-                <div>
-                  <!-- Colorful Top Ribbon -->
-                  <div class="h-2 w-full ${isChristmas ? 'bg-gradient-to-r from-red-600 via-amber-400 to-emerald-600' : idx % 2 === 0 ? 'bg-gradient-to-r from-emerald-600 to-teal-500' : 'bg-gradient-to-r from-rose-600 to-amber-500'}"></div>
-                  
-                  <div class="p-5 pb-0 flex items-center justify-between gap-2">
-                    <span class="text-xs font-bold px-3 py-1 rounded-full ${isChristmas ? 'bg-red-100 text-red-800 border border-red-200' : 'bg-emerald-50 text-emerald-800 border border-emerald-200'}">
-                      ${isChristmas ? '🎄 ' : '✨ '}${evt.category}
-                    </span>
-                    <span class="text-xs font-extrabold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">${evt.fee}</span>
-                  </div>
-
-                  <div class="p-5">
-                    <h2 class="text-lg font-extrabold text-slate-900 leading-snug">${evt.title}</h2>
-                    <p class="text-slate-600 text-xs mt-2 leading-relaxed">${evt.description}</p>
-                    
-                    <div class="mt-4 pt-3 border-t border-rose-100/80 flex items-center justify-between gap-3">
-                      <div class="space-y-1.5 text-xs text-slate-700">
-                        <div class="flex items-center gap-2">
-                          <i data-lucide="calendar" class="w-4 h-4 text-red-600 shrink-0"></i>
-                          <span class="font-medium">${evt.date} • ${evt.time}</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                          <i data-lucide="map-pin" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-                          <span class="font-medium">${evt.venue}</span>
-                        </div>
-                      </div>
-
-                      <!-- MINI SCAN-TO-REGISTER QR WIDGET ON CARD -->
-                      <button onclick="openEventRegQrModal('${evt.id}')" title="Click to enlarge Scan-to-Register QR Code" class="shrink-0 group flex flex-col items-center bg-gradient-to-b from-rose-50 to-emerald-50 hover:from-amber-50 hover:to-amber-100 border border-rose-200 p-2 rounded-2xl transition shadow-sm">
-                        <div id="card-qr-${evt.id}" class="bg-white p-1 rounded-lg"></div>
-                        <span class="text-[9px] font-extrabold uppercase tracking-wider text-red-700 mt-1 flex items-center gap-0.5">
-                          <i data-lucide="scan" class="w-2.5 h-2.5"></i> Scan QR
-                        </span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="p-5 pt-0">
-                  <div class="mb-4">
-                    <div class="flex justify-between text-[11px] font-semibold text-slate-500 mb-1">
-                      <span>${eventRegs.length} joined</span>
-                      <span class="text-emerald-700">${spotsLeft} spots left</span>
-                    </div>
-                    <div class="w-full bg-rose-100 h-2 rounded-full overflow-hidden">
-                      <div class="bg-gradient-to-r from-red-600 to-emerald-600 h-full rounded-full" style="width: ${fillPct}%"></div>
-                    </div>
-                  </div>
-
-                  <div class="flex gap-2">
-                    ${userReg ? `
-                      <button onclick="openTicketModal('${userReg.id}')" class="flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-sm">
-                        <i data-lucide="qr-code" class="w-4 h-4"></i> View My Entry Pass
-                      </button>
-                    ` : user && user.role === 'organizer' ? `
-                      <button onclick="navigate('manage-event', '${evt.id}')" class="flex-1 py-2.5 px-4 bg-slate-900 hover:bg-red-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-sm">
-                        <i data-lucide="scan-line" class="w-4 h-4"></i> Gate Scanner & Stats
-                      </button>
-                    ` : `
-                      <button onclick="registerForEvent('${evt.id}')" ${spotsLeft === 0 ? 'disabled' : ''} class="flex-1 py-2.5 px-4 ${spotsLeft === 0 ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white'} font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-sm">
-                        ${spotsLeft === 0 ? 'Sold Out' : '🎁 Register & Get Pass'}
-                      </button>
-                    `}
-                    <button onclick="openEventRegQrModal('${evt.id}')" title="Share Event Registration QR" class="py-2.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold rounded-xl text-xs flex items-center justify-center transition">
-                      <i data-lucide="qr-code" class="w-4 h-4"></i>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
+        ${shown.length ? `<div class="egrid">${cards}</div>` : `<p class="text-sm text-slate-500">No events in this category yet.</p>`}
       `;
 
-      // Render mini scannable QR codes on each event card
-      events.forEach(evt => {
+      shown.forEach(evt => {
         const el = document.getElementById(`card-qr-${evt.id}`);
         if (el) {
           el.innerHTML = '';
-          new QRCode(el, {
-            text: getEventRegistrationUrl(evt.id),
-            width: 52,
-            height: 52,
-            colorDark: '#991b1b',
-            colorLight: '#ffffff',
-            correctLevel: QRCode.CorrectLevel.M
-          });
+          new QRCode(el, { text: getEventRegistrationUrl(evt.id), width: 84, height: 84, colorDark: '#0b1220', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
         }
       });
+      countUp();
     }
 
     // VIEW B: AUTHENTICATION (LOGIN / SIGNUP)
@@ -1198,7 +1315,7 @@
         <div class="max-w-md mx-auto bg-white rounded-3xl border-2 border-rose-200 shadow-lg p-6 sm:p-8 mt-4">
           <div class="text-center mb-5">
             <span class="text-2xl">🎄</span>
-            <h2 class="text-xl font-extrabold text-slate-900 mt-1">CampusPass Portal</h2>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-1">LUX PULSE Portal</h2>
             <p class="text-xs text-slate-500">Sign in to access your festive QR tickets or manage events</p>
           </div>
 
@@ -1427,6 +1544,7 @@
                     <option>Tech & Coding</option>
                     <option>Workshop</option>
                     <option>Sports</option>
+                <option>Cine Quest</option>
                   </select>
                 </div>
                 <div>
