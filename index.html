@@ -1225,13 +1225,59 @@
         requestAnimationFrame(f);
       });
     }
-    function ringBell(el) {
+    // ---- Bell: shared swing + sound helpers ----
+    function swingBell(el) {
       el.animate([{transform:'rotate(0)'},{transform:'rotate(-30deg)'},{transform:'rotate(24deg)'},{transform:'rotate(-14deg)'},{transform:'rotate(6deg)'},{transform:'rotate(0)'}], {duration:1400, easing:'ease-out'});
+    }
+    function playBellSound(ac) {
+      [1318, 1976].forEach(fq => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = fq; o.connect(g); g.connect(ac.destination);
+        g.gain.setValueAtTime(.08, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + 1.4);
+        o.start(); o.stop(ac.currentTime + 1.4);
+      });
+    }
+    function ringBell(el) {
+      swingBell(el);
       fireFestiveConfetti();
       try {
         const ac = new (window.AudioContext || window.webkitAudioContext)();
-        [1318, 1976].forEach(fq => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = fq; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.08, ac.currentTime); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + 1.4); o.start(); o.stop(ac.currentTime + 1.4); });
+        playBellSound(ac);
       } catch (e) { /* audio optional */ }
+    }
+
+    // ---- Auto-ring the bell when the page loads ----
+    // Browsers block sound until the visitor interacts with the page, so if the
+    // sound is blocked at load, it plays on the very first click/tap/key press.
+    function autoRingBell() {
+      const el = document.querySelector('.sw.b');
+      if (!el) return;
+      swingBell(el);
+      fireFestiveConfetti();
+
+      let ac = null, played = false;
+      try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+
+      const playOnce = () => {
+        if (played) return;
+        played = true;
+        cleanup();
+        playBellSound(ac);
+      };
+      const unlock = () => {
+        ac.resume().then(() => {
+          if (ac.state === 'running') { playOnce(); swingBell(el); }
+        }).catch(() => {});
+      };
+      const events = ['pointerdown', 'keydown', 'touchstart'];
+      const cleanup = () => events.forEach(ev => window.removeEventListener(ev, unlock));
+
+      if (ac.state === 'running') {
+        playOnce();                       // autoplay allowed
+      } else {
+        events.forEach(ev => window.addEventListener(ev, unlock));  // wait for first gesture
+      }
     }
 
     function renderExploreView(container) {
@@ -1797,6 +1843,7 @@
     renderNavbar();
     renderView();
     lucide.createIcons();
+    setTimeout(autoRingBell, 400);
 
     (function handleIncomingRegistrationLink() {
       const params = new URLSearchParams(window.location.search);
